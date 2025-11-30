@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+    <link rel="stylesheet" th:href="@{/modificar.css}" />
+</head>
+<body>
+<script src="https://kit.fontawesome.com/abdee2c0e3.js" crossorigin="anonymous"></script>
+<a class="icono" href="#" th:href="@{/}">
+    <i class="fa-solid fa-3x fa-rotate-left fa-flip-vertical" style="color: #000000;"></i>
+</a>
+
+<fieldset>
+    <legend>
+        <form th:action="@{/editarEmpleado}" method="post">
+            <input type="text" name="dni">
+            <button type="submit" id="buscar" class="botonAgrandar">Buscar</button>
+        </form>
+    </legend>
+
+    <div th:if="${empleado != null}">
+        <form th:action="@{/editarEmpleado/enviar}" method="post">
+            <input type="hidden" name="dni" th:value="${empleado.dni}">
+            <table>
+                <tr>
+                    <td class="th">Nombre</td>
+                    <td class="th">Sexo</td>
+                    <td class="th">Años</td>
+                    <td class="th">Categoría</td>
+                </tr>
+                <tr>
+                    <td><input name="nombre" th:value="${empleado.nombre}"></td>
+                    <td><input name="sexo" th:value="${empleado.sexo}"></td>
+                    <td><input name="anyos" th:value="${empleado.anyos}"></td>
+                    <td><input name="categoria" th:value="${empleado.categoria}"></td>
+                </tr>
+            </table>
+            <button type="submit" id="modificar" class="botonAgrandar">Modificar</button>
+        </form>
+    </div>
+</fieldset>
+</body>
+</html>

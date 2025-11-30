@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+    <link rel="stylesheet" th:href="@{/salario.css}" />
+</head>
+<body>
+<script src="https://kit.fontawesome.com/abdee2c0e3.js" crossorigin="anonymous"></script>
+<a class="icono" th:href="@{/}"><i class="fa-solid fa-3x fa-rotate-left fa-flip-vertical" style="color: #000000;"></i></a>
+<fieldset>
+    <legend>
+        <form th:action="@{/verSueldo}" method="post">
+            <input type="text" name="dni">
+            <button type="submit" id="buscar" class="botonAgrandar">Buscar</button>
+        </form>
+    </legend>
+
+    <div th:if="${empleado!=null}">
+        <h3>Este empleado cobra <span th:text="${empleado.sueldo}"></span> euros</h3>
+    </div>
+    <div th:if="${error}">
+        <p th:text="${error}" style="color:red;"></p>
+    </div>
+</fieldset>
+</body>
+</html>
